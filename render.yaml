@@ -1,0 +1,10 @@
+﻿services:
+  - type: web
+    name: blockchain-certificate-verifier
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CHAIN_ID
+        value: "11155111"

@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>防假證書驗證平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Blockchain Certificate Verification</p>
+          <h1>防假證書驗證平台</h1>
+          <p>輸入證書資料產生 Hash，註冊後可用證書 ID 或 QR Code 查驗真偽。</p>
+        </div>
+        <div class="status-pill" id="apiStatus">API 檢查中</div>
+      </section>
+
+      <section class="workspace">
+        <form class="panel" id="issueForm">
+          <div class="panel-head">
+            <h2>發證</h2>
+            <span>產生 Hash 並註冊</span>
+          </div>
+          <label>
+            姓名
+            <input name="student_name" autocomplete="name" placeholder="王小明" required>
+          </label>
+          <label>
+            證書名稱
+            <input name="certificate_name" placeholder="區塊鏈專題完成證書" required>
+          </label>
+          <label>
+            發證日期
+            <input name="issue_date" type="date" required>
+          </label>
+          <label>
+            發證單位
+            <input name="issuer" placeholder="資訊工程系" required>
+          </label>
+          <button type="submit">建立證書</button>
+        </form>
+
+        <section class="panel result-panel">
+          <div class="panel-head">
+            <h2>證書資訊</h2>
+            <span>QR Code 可直接查驗</span>
+          </div>
+          <div class="empty-state" id="issueEmpty">尚未建立證書</div>
+          <div class="certificate-card hidden" id="certificateCard">
+            <div>
+              <span class="label">證書 ID</span>
+              <strong id="certificateId"></strong>
+            </div>
+            <div>
+              <span class="label">Hash</span>
+              <code id="certificateHash"></code>
+            </div>
+            <div>
+              <span class="label">交易紀錄</span>
+              <code id="txHash"></code>
+            </div>
+            <div class="qr" id="qrcode"></div>
+          </div>
+        </section>
+
+        <section class="panel verify-panel">
+          <div class="panel-head">
+            <h2>驗證</h2>
+            <span>輸入 ID 或掃 QR Code</span>
+          </div>
+          <form class="inline-form" id="verifyForm">
+            <input id="verifyId" placeholder="CERT-XXXXXXXXXX" required>
+            <button type="submit">查驗</button>
+          </form>
+          <div class="scanner-actions">
+            <button type="button" class="secondary" id="scanButton">開啟相機掃描</button>
+            <button type="button" class="secondary" id="stopScanButton">停止掃描</button>
+          </div>
+          <video id="scanner" class="scanner hidden" muted playsinline></video>
+          <div class="verify-result neutral" id="verifyResult">等待查驗</div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
